@@ -397,7 +397,7 @@ app.post(
 
       const dayResult = await db.query(
         `
-        SELECT id
+        SELECT id, finished_at
         FROM day_sessions
         WHERE id = $1 AND user_id = $2
         `,
@@ -407,6 +407,12 @@ app.post(
       if (!dayResult.rows[0]) {
         return res.status(404).json({
           error: "Day session not found",
+        });
+      }
+
+      if (dayResult.rows[0].finished_at) {
+        return res.status(409).json({
+          error: "This day is already finished",
         });
       }
 
@@ -884,7 +890,7 @@ app.post("/api/days/:daySessionId/foods", requireAuth, async (req, res) => {
 
     const dayResult = await db.query(
       `
-  SELECT id
+  SELECT id, finished_at
   FROM day_sessions
   WHERE id = $1
     AND user_id = $2
@@ -895,6 +901,12 @@ app.post("/api/days/:daySessionId/foods", requireAuth, async (req, res) => {
     if (!dayResult.rows[0]) {
       return res.status(404).json({
         error: "Day session not found",
+      });
+    }
+
+    if (dayResult.rows[0].finished_at) {
+      return res.status(409).json({
+        error: "This day is already finished",
       });
     }
 
@@ -923,6 +935,12 @@ app.post("/api/days/:daySessionId/foods", requireAuth, async (req, res) => {
     ) {
       return res.status(400).json({
         error: "foodName, amount, unit, and mealSessionId are required",
+      });
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return res.status(400).json({
+        error: "Please enter an amount greater than 0.",
       });
     }
 

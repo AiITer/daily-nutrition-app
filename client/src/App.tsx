@@ -931,6 +931,13 @@ function App() {
       return;
     }
 
+    const amount = Number(foodAmount);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setFoodMessage("Please enter an amount greater than 0.");
+      return;
+    }
+
     const response = await fetch(
       `${import.meta.env.VITE_API_URL}/api/days/${activeDayId}/foods`,
       {
@@ -941,7 +948,7 @@ function App() {
         },
         body: JSON.stringify({
           foodName,
-          amount: Number(foodAmount),
+          amount,
           unit: foodUnit,
           mealSessionId,
         }),
@@ -1063,6 +1070,11 @@ function App() {
     setProfileDisplayName(data.profile.display_name ?? "");
     setIsEditingProfile(false);
     setMessage("");
+
+    // Targets depend on the profile, so reload meal details for the open day.
+    if (activeDayId !== null) {
+      await loadMealSessions(activeDayId);
+    }
   }
 
   function handleCancelAddFood() {

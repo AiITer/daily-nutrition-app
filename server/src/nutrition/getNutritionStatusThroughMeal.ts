@@ -51,8 +51,6 @@ export async function getNutritionStatusThroughMeal(
     [currentMeal.day_session_id, currentMeal.id],
   );
 
-  console.log("currentMeal:", currentMeal);
-  console.log("food rows through meal:", foodResult.rows);
 
   const totals: Record<
     string,

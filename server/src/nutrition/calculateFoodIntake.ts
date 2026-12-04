@@ -13,7 +13,9 @@ export function calculateFoodIntake(
 ) {
   return nutrients.map((item) => ({
     nutrientKey: item.nutrientKey,
-    amount: item.amount * foodWeightGrams / 100,
+    // USDA computes some values "by difference" (e.g. carbohydrate), which can
+    // be slightly negative because of measurement error. Never report < 0.
+    amount: Math.max(0, item.amount * foodWeightGrams / 100),
     unit: item.unit
   }))
 }

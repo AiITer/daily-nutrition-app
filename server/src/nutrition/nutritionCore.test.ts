@@ -48,6 +48,21 @@ describe("calculateFoodIntake", () => {
 
     expect(result[0]?.amount).toBe(0);
   });
+
+  it("clamps negative source values to zero", () => {
+    const result = calculateFoodIntake(
+      [
+        {
+          nutrientKey: "carbohydrate",
+          amount: -0.4,
+          unit: "g",
+        },
+      ],
+      150,
+    );
+
+    expect(result[0]?.amount).toBe(0);
+  });
 });
 
 describe("convertFoodAmountToGrams", () => {
