@@ -48,13 +48,23 @@ function convertUnit(
 export function normalizeUsdaNutrients(
   foodNutrients: UsdaNutrient[]
 ) {
+    const energyPriority = [1008, 2048, 2047];
+
+    const selectedEnergyId = energyPriority.find((id) =>
+      foodNutrients.some((item) => item.nutrientId === id),
+    );
+
   return foodNutrients
     .map((item) => {
       const nutrientKey =
-        usdaNutrientMap[item.nutrientId]
-
+            usdaNutrientMap[item.nutrientId]
+        
       if (!nutrientKey) {
-        return null
+        return null;
+      }
+        
+      if (nutrientKey === "energy" && item.nutrientId !== selectedEnergyId) {
+          return null;
       }
 
       const config = nutrientConfig.find(
