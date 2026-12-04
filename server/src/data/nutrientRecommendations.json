@@ -1502,5 +1502,81 @@
       "foodId": "130",
       "source": "CNF 2026"
     }
+  ],
+  "iodine": [
+    {
+      "foodName": "Salt, table, iodized",
+      "displayName": "Iodized table salt",
+      "nutrientAmountPer100Units": 5080,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "746775",
+      "source": "USDA FDC Foundation"
+    },
+    {
+      "foodName": "Fish, cod, Atlantic, wild caught, raw",
+      "displayName": "Atlantic cod",
+      "nutrientAmountPer100Units": 114,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "2684444",
+      "source": "USDA FDC Foundation"
+    },
+    {
+      "foodName": "Yogurt, plain, nonfat",
+      "displayName": "Plain nonfat yogurt",
+      "nutrientAmountPer100Units": 58.7,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "2647437",
+      "source": "USDA FDC Foundation"
+    },
+    {
+      "foodName": "Eggs, Grade A, Large, egg whole",
+      "displayName": "Whole egg",
+      "nutrientAmountPer100Units": 49.1,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "748967",
+      "source": "USDA FDC Foundation"
+    },
+    {
+      "foodName": "Crustaceans, crab, blue swimming, lump, pasteurized, refrigerated",
+      "displayName": "Blue crab, lump meat",
+      "nutrientAmountPer100Units": 44.5,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "2684446",
+      "source": "USDA FDC Foundation"
+    }
+  ],
+  "molybdenum": [
+    {
+      "foodName": "Oats, whole grain, steel cut",
+      "displayName": "Steel-cut oats",
+      "nutrientAmountPer100Units": 164,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "2346397",
+      "source": "USDA FDC Foundation"
+    },
+    {
+      "foodName": "Oats, whole grain, rolled, old fashioned",
+      "displayName": "Rolled oats",
+      "nutrientAmountPer100Units": 160,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "2346396",
+      "source": "USDA FDC Foundation"
+    },
+    {
+      "foodName": "Flour, oat, whole grain",
+      "displayName": "Whole grain oat flour",
+      "nutrientAmountPer100Units": 125,
+      "unit": "mcg",
+      "basisUnit": "g",
+      "foodId": "2261421",
+      "source": "USDA FDC Foundation"
+    }
   ]
 }

@@ -193,7 +193,6 @@ function App() {
 
     "calcium",
     "copper",
-    "fluoride",
     "iodine",
     "iron",
     "magnesium",
